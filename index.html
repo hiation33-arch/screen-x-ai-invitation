@@ -94,24 +94,24 @@
     100% { background-position: -50% 0; }
   }
 
-  /* 반짝임 (기존 이미지 하단 픽셀 파티클 영역 강조) — 더 크고 밝게 */
+  /* 반짝임 (기존 이미지 하단 픽셀 파티클 영역 강조) */
   .sparkle {
     position: absolute;
-    width: 8px; height: 8px;
+    width: 4px; height: 4px;
     border-radius: 50%;
     background: #fff;
     opacity: 0;
     box-shadow:
-      0 0 6px 2px rgba(255,255,255,0.9),
-      0 0 14px 6px rgba(255,255,255,0.5);
+      0 0 3px 1px rgba(255,255,255,0.9),
+      0 0 7px 3px rgba(255,255,255,0.5);
     animation: sparkle 2.2s ease-in-out infinite;
   }
 
   .sparkle.big {
-    width: 12px; height: 12px;
+    width: 6px; height: 6px;
     box-shadow:
-      0 0 10px 3px rgba(255,255,255,1),
-      0 0 22px 10px rgba(255,255,255,0.6);
+      0 0 5px 1.5px rgba(255,255,255,1),
+      0 0 11px 5px rgba(255,255,255,0.6);
   }
 
   @keyframes sparkle {
