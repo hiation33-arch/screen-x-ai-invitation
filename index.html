@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCREEN X AI — MBC C&I AMCA AI Film Festival</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .poster-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    aspect-ratio: 1024 / 1536;
+    margin: auto;
+    overflow: hidden;
+  }
+
+  .poster-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  /* 공통 필름 오버레이 */
+  .film-overlay {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    opacity: 0.55;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.55) 0px,
+      rgba(0,0,0,0.55) 6px,
+      transparent 6px,
+      transparent 46px,
+      rgba(0,0,0,0.55) 46px,
+      rgba(0,0,0,0.55) 52px,
+      transparent 52px,
+      transparent 92px
+    );
+    background-size: 100% 92px;
+    animation: reelMove 2.6s linear infinite;
+  }
+
+  /* 세 개의 필름 스트립 컬럼 위치 (이미지 비율 기준) */
+  .strip-blue  { left: 44%;  width: 16.5%; animation-duration: 2.4s; }
+  .strip-pink  { left: 60.5%; width: 17.5%; animation-duration: 2.1s; animation-direction: reverse; }
+  .strip-gold  { left: 78%;  width: 18%;   animation-duration: 2.8s; }
+
+  @keyframes reelMove {
+    from { background-position-y: 0; }
+    to   { background-position-y: 92px; }
+  }
+
+  /* 빛이 스치는 샤인 효과 */
+  .shine {
+    position: absolute;
+    top: 0;
+    left: 44%;
+    width: 52%;
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(
+      100deg,
+      transparent 30%,
+      rgba(255,255,255,0.18) 45%,
+      rgba(255,255,255,0.32) 50%,
+      rgba(255,255,255,0.18) 55%,
+      transparent 70%
+    );
+    background-size: 300% 100%;
+    background-position: 200% 0;
+    mix-blend-mode: screen;
+    animation: shineSweep 4.5s ease-in-out infinite;
+  }
+
+  @keyframes shineSweep {
+    0%   { background-position: 200% 0; }
+    45%  { background-position: -50% 0; }
+    100% { background-position: -50% 0; }
+  }
+
+  /* 은은한 입자 반짝임 (기존 이미지 하단 픽셀 파티클 영역 강조) */
+  .sparkle {
+    position: absolute;
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0;
+    animation: sparkle 3s ease-in-out infinite;
+  }
+
+  @keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0.6); }
+    50% { opacity: 0.9; transform: scale(1.4); }
+  }
+</style>
+</head>
+<body>
+
+<div class="poster-wrap" id="posterWrap">
+  <img class="poster-img" src="poster.png" alt="SCREEN X AI 초대장">
+
+  <div class="film-overlay strip-blue"></div>
+  <div class="film-overlay strip-pink"></div>
+  <div class="film-overlay strip-gold"></div>
+
+  <div class="shine"></div>
+
+  <div id="sparkles"></div>
+</div>
+
+<script>
+  const wrap = document.getElementById('posterWrap');
+  const sparkleLayer = document.getElementById('sparkles');
+  // 이미지 하단 파티클 영역(대략 45%~95% 세로, 44%~96% 가로)에 반짝이는 점 추가
+  for (let i = 0; i < 26; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    const top = 45 + Math.random() * 48;
+    const left = 44 + Math.random() * 52;
+    s.style.top = top + '%';
+    s.style.left = left + '%';
+    s.style.animationDelay = (Math.random() * 3) + 's';
+    s.style.animationDuration = (2 + Math.random() * 2) + 's';
+    sparkleLayer.appendChild(s);
+    sparkleLayer.style.position = 'absolute';
+    sparkleLayer.style.inset = '0';
+    sparkleLayer.style.pointerEvents = 'none';
+  }
+</script>
+
+</body>
+</html>
