@@ -94,19 +94,29 @@
     100% { background-position: -50% 0; }
   }
 
-  /* 은은한 입자 반짝임 (기존 이미지 하단 픽셀 파티클 영역 강조) */
+  /* 반짝임 (기존 이미지 하단 픽셀 파티클 영역 강조) — 더 크고 밝게 */
   .sparkle {
     position: absolute;
-    width: 3px; height: 3px;
+    width: 8px; height: 8px;
     border-radius: 50%;
     background: #fff;
     opacity: 0;
-    animation: sparkle 3s ease-in-out infinite;
+    box-shadow:
+      0 0 6px 2px rgba(255,255,255,0.9),
+      0 0 14px 6px rgba(255,255,255,0.5);
+    animation: sparkle 2.2s ease-in-out infinite;
+  }
+
+  .sparkle.big {
+    width: 12px; height: 12px;
+    box-shadow:
+      0 0 10px 3px rgba(255,255,255,1),
+      0 0 22px 10px rgba(255,255,255,0.6);
   }
 
   @keyframes sparkle {
-    0%, 100% { opacity: 0; transform: scale(0.6); }
-    50% { opacity: 0.9; transform: scale(1.4); }
+    0%, 100% { opacity: 0; transform: scale(0.3); }
+    50% { opacity: 1; transform: scale(1.6); }
   }
 </style>
 </head>
@@ -128,15 +138,15 @@
   const wrap = document.getElementById('posterWrap');
   const sparkleLayer = document.getElementById('sparkles');
   // 이미지 하단 파티클 영역(대략 45%~95% 세로, 44%~96% 가로)에 반짝이는 점 추가
-  for (let i = 0; i < 26; i++) {
+  for (let i = 0; i < 34; i++) {
     const s = document.createElement('div');
-    s.className = 'sparkle';
-    const top = 45 + Math.random() * 48;
-    const left = 44 + Math.random() * 52;
+    s.className = 'sparkle' + (Math.random() > 0.6 ? ' big' : '');
+    const top = 40 + Math.random() * 55;
+    const left = 42 + Math.random() * 55;
     s.style.top = top + '%';
     s.style.left = left + '%';
-    s.style.animationDelay = (Math.random() * 3) + 's';
-    s.style.animationDuration = (2 + Math.random() * 2) + 's';
+    s.style.animationDelay = (Math.random() * 2.2) + 's';
+    s.style.animationDuration = (1.4 + Math.random() * 1.4) + 's';
     sparkleLayer.appendChild(s);
     sparkleLayer.style.position = 'absolute';
     sparkleLayer.style.inset = '0';
